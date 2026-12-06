@@ -11,7 +11,7 @@
 <body>
 <header class="top">
   <h1>pixel-emboss</h1>
-  <p>Pixel art in, animated 3D character out. Draw a front view in <a href="https://www.piskelapp.com/p/create/sprite" target="_blank" rel="noopener">Piskel</a>, export a PNG, drop it here.</p>
+  <p>Pixel art in, animated 3D character out. Draw a front view of a character right here (or in <a href="https://www.piskelapp.com/p/create/sprite" target="_blank" rel="noopener">Piskel</a> and drop the PNG in): it is turned into 3D, split into parts and animated automatically.</p>
 </header>
 
 <main class="app">
@@ -41,15 +41,38 @@
 
   <!-- paint canvas -->
   <section class="panel" id="middle">
-    <div class="tools" role="toolbar" aria-label="Paint tools">
-      <button data-tool="paint" class="on">Paint</button>
+    <div class="modes" role="tablist" aria-label="Mode">
+      <button role="tab" data-mode="draw" aria-selected="true" class="on">✏️ Draw</button>
+      <button role="tab" data-mode="parts" aria-selected="false">🧩 Parts</button>
+    </div>
+    <div class="tools" id="drawTools" role="toolbar" aria-label="Drawing tools">
+      <button data-dtool="pencil" class="on">Pencil</button>
+      <button data-dtool="eraser">Eraser</button>
+      <button data-dtool="bucket">Fill</button>
+      <button data-dtool="picker">Pick colour</button>
+      <button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <span class="sep"></span>
+      <label class="check">New
+        <select id="newSize" aria-label="New sprite size">
+          <option value="">size…</option><option>16</option><option>24</option><option>32</option><option>48</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="autoRigLive" checked> Auto-rig</label>
+    </div>
+    <div class="palette" id="drawPalette">
+      <input type="color" id="color" value="#ff77a8" aria-label="Current colour">
+      <div id="swatches" class="swatches"></div>
+    </div>
+    <div class="tools" id="partTools" role="toolbar" aria-label="Part tools" hidden>
+      <button data-tool="paint" class="on">Paint part</button>
       <button data-tool="fill">Fill colour</button>
       <button data-tool="pivot">Set pivot</button>
+      <button id="autoRigBtn">✨ Auto-rig</button>
       <label class="check"><input type="checkbox" id="showParts" checked> Show parts</label>
     </div>
     <div class="paintWrap" id="drop">
       <canvas id="paint" width="512" height="512" aria-label="Sprite: paint parts here"></canvas>
-      <p class="dropHint" id="dropHint">Drop a PNG here</p>
+      <p class="dropHint" id="dropHint">Draw here, or drop a PNG</p>
     </div>
   </section>
 

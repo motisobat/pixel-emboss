@@ -158,7 +158,8 @@
     function own(p, i) {
       var pv = p.pivot, s = p.side || 1;
       switch (p.role) {
-        case 'ear':  return M.about(pv, M.RY(s * (P.ear || 0)));
+        case 'ear':  // big side ears swing front/back; tall ears on top tilt side to side
+          return p.axis === 'z' ? M.about(pv, M.RZ(-s * 0.7 * (P.ear || 0))) : M.about(pv, M.RY(s * (P.ear || 0)));
         case 'wing': return M.about(pv, M.RZ(s * (P.wing || 0)));
         case 'tail': return M.about(pv, M.mul(M.RY(P.taily || 0), M.RX(P.tailx || 0)));
         case 'hat':  return M.mul(M.T(0, P.hatY || 0, 0), M.about(pv, M.RZ(P.hatTilt || 0)));
