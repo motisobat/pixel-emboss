@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pixel-emboss demo</title>
+<meta name="description" content="The four example characters, played with the drop-in player.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f4f5f9; --ink: #1d2433; --muted: #5d6779; --accent: #5b4bd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14161d; --ink: #e8eaf2; --muted: #9aa3b5; --accent: #a99dff; } }
+  a { color: var(--accent); }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font: 36px/1 "VT323", monospace; margin: 0 0 6px; }
+  p { color: var(--muted); margin: 0 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 150px 200px; margin-top: 150px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cell span { font: 22px "VT323", monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>pixel-emboss demo</h1>
+  <p>Each character is a front-view pixel sprite, embossed into cubes and animated by role. Click one to make it talk.</p>
+  <p><a href="index.html">Open the editor</a> to make your own.</p>
+  <div class="row" id="row"></div>
+</main>
+<script src="src/core.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/motions.js"></script>
+<script src="src/player.js"></script>
+<script src="examples/examples.js"></script>
+<script>
+  // Build each example's model in the page (the editor's "Export model" saves the same JSON).
+  var row = document.getElementById('row');
+  Object.keys(PE_EXAMPLES).forEach(function (key) {
+    var project = PE_EXAMPLES[key];
+    var img = new Image();
+    img.onload = function () {
+      var model = PE.emboss(project, PE.readImage(img));
+      var cell = document.createElement('div'), stage = document.createElement('div'), name = document.createElement('span');
+      cell.className = 'cell';
+      name.textContent = project.name;
+      cell.appendChild(stage); cell.appendChild(name);
+      row.appendChild(cell);
+      PE.mount(stage, model);
+    };
+    img.src = project.image;
+  });
+</script>
+</body>
+</html>

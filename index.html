@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pixel-emboss</title>
+<meta name="description" content="Turn a front-view pixel-art sprite into an animated 3D voxel character for the web.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/editor.css">
+</head>
+<body>
+<header class="top">
+  <h1>pixel-emboss</h1>
+  <p>Pixel art in, animated 3D character out. Draw a front view in <a href="https://www.piskelapp.com/p/create/sprite" target="_blank" rel="noopener">Piskel</a>, export a PNG, drop it here.</p>
+</header>
+
+<main class="app">
+  <!-- 1. image + parts -->
+  <section class="panel" id="left">
+    <h2>1 · Sprite</h2>
+    <div class="row">
+      <label class="btn">Open PNG<input type="file" id="png" accept="image/png,image/gif,image/webp" hidden></label>
+      <label class="btn">Open project<input type="file" id="proj" accept=".json,application/json" hidden></label>
+    </div>
+    <label class="field">Example
+      <select id="example"><option value="">Choose…</option></select>
+    </label>
+    <label class="field">Name <input id="name" type="text"></label>
+
+    <h2>2 · Parts</h2>
+    <p class="hint">Paint pixels onto a part, then give it a role (what moves it) and a depth shape.</p>
+    <ul id="parts" class="parts"></ul>
+    <button class="btn" id="addPart">+ Add part</button>
+
+    <div id="partEdit" class="partEdit"></div>
+
+    <h3>Feature colours</h3>
+    <p class="hint">Colours that stand out at the front (eyes, glasses, nose): cubes of extra depth.</p>
+    <ul id="features" class="features"></ul>
+  </section>
+
+  <!-- paint canvas -->
+  <section class="panel" id="middle">
+    <div class="tools" role="toolbar" aria-label="Paint tools">
+      <button data-tool="paint" class="on">Paint</button>
+      <button data-tool="fill">Fill colour</button>
+      <button data-tool="pivot">Set pivot</button>
+      <label class="check"><input type="checkbox" id="showParts" checked> Show parts</label>
+    </div>
+    <div class="paintWrap" id="drop">
+      <canvas id="paint" width="512" height="512" aria-label="Sprite: paint parts here"></canvas>
+      <p class="dropHint" id="dropHint">Drop a PNG here</p>
+    </div>
+  </section>
+
+  <!-- 3. preview + loop + export -->
+  <section class="panel" id="right">
+    <h2>3 · Preview</h2>
+    <div class="previewWrap"><canvas id="preview" aria-label="3D preview, drag to turn"></canvas></div>
+    <p class="hint">Drag to turn. Click a motion to try it, or play the loop.</p>
+    <div id="motionButtons" class="chips"></div>
+
+    <h2>4 · Loop</h2>
+    <ul id="loop" class="loop"></ul>
+    <div class="row">
+      <button class="btn" id="addStep">+ Add motion</button>
+      <button class="btn primary" id="playLoop">▶ Play loop</button>
+    </div>
+    <label class="field">Speech cloud text (on click)
+      <textarea id="say" rows="2" placeholder="Hey, I am …"></textarea>
+    </label>
+
+    <h2>5 · Export</h2>
+    <div class="row wrap">
+      <button class="btn" id="saveProj">Save project</button>
+      <button class="btn" id="saveModel">Export model</button>
+      <button class="btn" id="saveViewer">Download viewer page</button>
+    </div>
+    <label class="field">Embed on a website
+      <textarea id="embed" rows="6" readonly></textarea>
+    </label>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="stats"></span> · MIT licence · <a href="https://github.com/motisobat/pixel-emboss" id="repoLink" target="_blank" rel="noopener">source</a>
+</footer>
+
+<script src="src/core.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/motions.js"></script>
+<script src="src/player.js"></script>
+<script src="examples/examples.js"></script>
+<script src="src/editor.js"></script>
+</body>
+</html>
