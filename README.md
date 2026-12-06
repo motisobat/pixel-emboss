@@ -8,7 +8,7 @@ Draw your character in [Piskel](https://www.piskelapp.com/p/create/sprite) (or a
 | :---: | :---: | :---: | :---: |
 | ![](examples/philus.png) | ![](examples/flokus.png) | ![](examples/jojo.png) | ![](examples/octopus.png) |
 
-These four 32×32 sprites are the built-in examples; open `demo.html` to see them move.
+These four 32×32 sprites are the built-in examples — [see them move in the live demo](https://motisobat.github.io/pixel-emboss/demo.html).
 
 ## How it works
 
@@ -29,7 +29,7 @@ These four 32×32 sprites are the built-in examples; open `demo.html` to see the
 
 ## Using the editor
 
-Try it at **https://motisobat.github.io/pixel-emboss/** (once GitHub Pages is on), or run it locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
+Try it at **https://motisobat.github.io/pixel-emboss/**, or run it locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 1. **Sprite:** *Open PNG* (or drag one in), or start from an example. Sprites up to 128×128 work; 32×32 is the sweet spot.
 2. **Parts:** add a part, then *Paint* pixels onto it or *Fill colour* to grab a connected area of one colour. Set its role, depth shape and numbers. *Set pivot* and click where the part should turn (where an ear meets the head, the top of a leg…). Pivots for ears, wings, legs and tails start at the top of the part; others start at the bottom.
